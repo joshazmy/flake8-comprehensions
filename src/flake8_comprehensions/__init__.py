@@ -200,6 +200,16 @@ class ComprehensionChecker:
                     and isinstance(node.args[0], ast.Call)
                     and isinstance(node.args[0].func, ast.Name)
                     and node.args[0].func.id == "sorted"
+                    and not (
+                        # With a key, reversed(sorted()) orders equal-key items
+                        # differently to sorted(..., reverse=True), which
+                        # preserves their original order.
+                        node.func.id == "reversed"
+                        and any(
+                            keyword.arg in ("key", None)
+                            for keyword in node.args[0].keywords
+                        )
+                    )
                 ):
                     remediation = ""
                     if node.func.id == "reversed":

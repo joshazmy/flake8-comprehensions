@@ -532,6 +532,9 @@ def test_C411_fail(code, failures, flake8_path):
         "sorted([2, 3, 1], reverse=0)",
         "sorted([2, 3, 1], reverse=1)",
         "reversed([2, 3, 1])",
+        "reversed(sorted([2, 3, 1], key=len))",
+        "reversed(sorted([2, 3, 1], key=len, reverse=True))",
+        "reversed(sorted([2, 3, 1], **kwargs))",
     ],
 )
 def test_C413_pass(code, flake8_path):
@@ -545,6 +548,10 @@ def test_C413_pass(code, flake8_path):
     [
         (
             "list(sorted([2, 3, 1]))",
+            ["./example.py:1:1: C413 Unnecessary list call around sorted()."],
+        ),
+        (
+            "list(sorted([2, 3, 1], key=len))",
             ["./example.py:1:1: C413 Unnecessary list call around sorted()."],
         ),
         (

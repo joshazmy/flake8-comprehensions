@@ -5,6 +5,9 @@ Changelog
 Unreleased
 ----------
 
+* Fix C413 false positive for ``reversed(sorted(..., key=...))``.
+  When a key is used, ``sorted(..., reverse=True)`` keeps items with equal keys in their original order, whereas ``reversed()`` inverts it, so the suggested rewrite changed behaviour.
+
 * Drop Python 3.10 support.
 
 * Support Python 3.15.
