@@ -280,6 +280,7 @@ class ComprehensionChecker:
                     and node not in visited_map_calls
                     and len(node.args) == 2
                     and isinstance(node.args[0], ast.Lambda)
+                    and is_single_arg_lambda(node.args[0])
                 ):
                     yield (
                         node.lineno,
@@ -296,6 +297,7 @@ class ComprehensionChecker:
                     and node.args[0].func.id == "map"
                     and len(node.args[0].args) == 2
                     and isinstance(node.args[0].args[0], ast.Lambda)
+                    and is_single_arg_lambda(node.args[0].args[0])
                 ):
                     # To avoid raising C417 on the map() call inside the list/set/dict.
                     map_call = node.args[0]
@@ -367,6 +369,19 @@ class ComprehensionChecker:
                             ),
                             type(self),
                         )
+
+
+def is_single_arg_lambda(lambda_node: ast.Lambda) -> bool:
+    # Only a lambda taking exactly one plain argument can be rewritten as
+    # "<body> for <arg> in iterable" without changing behaviour.
+    arguments = lambda_node.args
+    return (
+        len(arguments.posonlyargs) + len(arguments.args) == 1
+        and arguments.vararg is None
+        and arguments.kwarg is None
+        and not arguments.kwonlyargs
+        and not arguments.defaults
+    )
 
 
 def has_star_args(call_node: ast.Call) -> bool:

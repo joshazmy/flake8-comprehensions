@@ -5,6 +5,9 @@ Changelog
 Unreleased
 ----------
 
+* Fix C417 false positive for lambdas that take anything other than exactly one plain positional argument, such as ``*args``, ``**kwargs``, or defaulted arguments.
+  Such lambdas cannot be rewritten as comprehensions without changing behaviour.
+
 * Drop Python 3.10 support.
 
 * Support Python 3.15.

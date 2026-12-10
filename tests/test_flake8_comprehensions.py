@@ -835,6 +835,12 @@ def test_C416_fail(code, failures, flake8_path):
         "set(map(f, items))",
         "dict(map(enumerate, values))",
         "dict(map(lambda v: data[v], values))",
+        "map(lambda *args: args, items)",
+        "list(map(lambda *args: args, items))",
+        "list(map(lambda x, *rest: (x, rest), items))",
+        "list(map(lambda **kwargs: kwargs, items))",
+        "list(map(lambda x, y=1: x + y, items))",
+        "list(map(lambda x, *, y=1: x + y, items))",
     ],
 )
 def test_C417_pass(code, flake8_path):
